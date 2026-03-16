@@ -1,0 +1,45 @@
+{
+  "name": "convertidor-avif",
+  "version": "1.0.0",
+  "description": "Convertidor de imágenes a AVIF - DomoClean Tools",
+  "main": "main.js",
+  "scripts": {
+    "start":   "electron .",
+    "rebuild": "electron-rebuild -f -w sharp",
+    "build":   "electron-builder --win --publish never"
+  },
+  "keywords": [],
+  "author": "DomoClean Tools",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.7.1",
+    "electron": "^34.3.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.domoclean.convertidor-avif",
+    "productName": "Convertidor AVIF",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "node_modules/**"
+    ],
+    "asarUnpack": [
+      "**/node_modules/sharp/**",
+      "**/node_modules/@img/**"
+    ],
+    "win": {
+      "target": [
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    }
+  }
+}
